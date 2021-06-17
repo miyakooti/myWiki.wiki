@@ -1,5 +1,5 @@
 ### UIView
-[test](https://github.com/miyakooti/myWiki/test)
+[test](https://github.com/miyakooti/myWiki/wiki/test)
 ### UIButton
 ### UILabel
 
