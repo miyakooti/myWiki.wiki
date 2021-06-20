@@ -21,10 +21,10 @@ class JsonEncoder {
         
     }
     
-    class func readItemsFromUserUserDefault<T: Codable>(key: String) -> [T] {
+    class func readItemsFromUserUserDefaults<T: Codable>(key: String) -> [T] {
         guard let items = UserDefaults.standard.array(forKey: key) as? [Data] else { return [T]() }
         let decodedItems = items.map { try! JSONDecoder().decode(T.self, from: $0) }
-        return decodedItems as [T]
+        return decodedItems
     }
     
 }
@@ -33,8 +33,10 @@ class JsonEncoder {
 ### 利用例
 ~~~
 // 保存
-JsonEncoder.saveItemsToUserDefaults(list: taskList, key: .sixTaskListKey)
+JsonEncoder.saveItemsToUserDefaults(list: taskList, key: "任意のキー")
 
 // 読み出し
-let taskList = JsonEncoder.readItemsFromUserUserDefault(key: .sixTaskListKey)
+let taskList: [カスタムクラス] = JsonEncoder.readItemsFromUserUserDefaults(key: "任意のキー")
 ~~~
+
+:[カスタムクラス]とすることによって、ジェネリクス側が型推論できるようにしています。
